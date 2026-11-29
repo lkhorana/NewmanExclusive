@@ -97,3 +97,19 @@ body.nx-menu-open { overflow: hidden; }
   .nx-links, .nx-right > .nx-cta { display: none; }
   .nx-drawer { width: 100%; padding: 20px 32px 40px; }
 }
+
+/* About group in the full menu */
+.nx-group-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 15px 0; margin: 0; background: none; border: 0; cursor: pointer; text-align: left;
+  font-family: 'Playfair Display', Georgia, serif; font-size: 21px; letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.9); transition: color 0.25s;
+}
+.nx-group-toggle:hover, .nx-group.nx-active-group > .nx-group-toggle { color: #d4af37; }
+.nx-caret { width: 9px; height: 9px; margin-right: 4px; border-right: 1.5px solid #d4af37; border-bottom: 1.5px solid #d4af37; transform: rotate(45deg) translateY(-3px); transition: transform 0.3s; }
+.nx-group.nx-open .nx-caret { transform: rotate(-135deg) translateY(-3px); }
+.nx-sub { list-style: none; margin: 0; padding: 0 0 0 16px; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; border-left: 1px solid rgba(212, 175, 55, 0.3); }
+.nx-group.nx-open .nx-sub { max-height: 260px; padding-bottom: 12px; }
+.nx-drawer-links .nx-sub li { border-bottom: 0; }
+.nx-drawer-links .nx-sub a { font-family: 'Roboto', Arial, sans-serif; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; padding: 10px 0; color: rgba(255, 255, 255, 0.75); }
+.nx-drawer-links .nx-sub a:hover, .nx-drawer-links .nx-sub a.nx-active { color: #d4af37; }
