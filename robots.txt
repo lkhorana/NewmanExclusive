@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /instore.html
+Disallow: /thank-you.html
+
+Sitemap: https://www.newmanexclusive.com/sitemap.xml
