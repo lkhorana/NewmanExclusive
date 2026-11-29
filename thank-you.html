@@ -47,27 +47,48 @@
             .nav-links { flex-wrap: wrap; justify-content: center; gap: 12px; padding: 10px 0; }
         }
     </style>
+    <link rel="stylesheet" href="css/nx-header.css">
+    <script src="js/nx-header.js" defer></script>
 </head>
 <body>
-    <header class="main-header">
-        <a href="index.html" class="brand-identity">
-            <div class="logo-area"><img src="images/Final_Logos_(1).png" alt="Newman Exclusive Logo"></div>
-            <span class="brand-name-fancy">Newman Exclusive</span>
+    <!-- Site header (styles: css/nx-header.css, behaviour: js/nx-header.js) -->
+    <div class="nx-header" id="nxHeader" role="banner">
+        <a href="index.html" class="nx-brand" aria-label="Newman Exclusive home">
+            <img src="images/logo-crest.png" alt="Newman Exclusive crest" class="nx-crest" width="79" height="38">
+            <span class="nx-wordmark">Newman Exclusive</span>
         </a>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+        <div class="nx-right" role="navigation" aria-label="Main">
+            <ul class="nx-links">
                 <li><a href="about.html">About</a></li>
                 <li><a href="services.html">Services</a></li>
-                <li><a href="fabrics.html">Fabrics</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="process.html">Process</a></li>
                 <li><a href="blogs.html">Journal</a></li>
-                <li><a href="payment.html">Payment</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-        </nav>
-    </header>
+            <a href="contact.html" class="nx-cta">Book a Fitting</a>
+            <button class="nx-burger" id="nxBurger" type="button" aria-label="Open full menu" aria-expanded="false" aria-controls="nxDrawer"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <div class="nx-overlay" id="nxOverlay"></div>
+    <div class="nx-drawer" id="nxDrawer" role="dialog" aria-label="Full menu" aria-hidden="true">
+        <div class="nx-drawer-top">
+            <span class="nx-drawer-label">Menu</span>
+            <button class="nx-close" id="nxClose" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="nx-drawer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="fabrics.html">Fabrics</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="blogs.html">Journal</a></li>
+            <li><a href="payment.html">Payment</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="nx-cta">Book a Fitting</a>
+        <p class="nx-drawer-note">InterContinental Bangkok, Pathum Wan<br><a href="https://wa.me/66879163808" target="_blank" rel="noopener">WhatsApp +66 87 916 3808</a></p>
+    </div>
     <main class="ty-wrap">
         <p class="ty-eyebrow">Newman Exclusive &mdash; Bangkok</p>
         <h1 class="ty-title">Your Inquiry<br>Has Been Received.</h1>
