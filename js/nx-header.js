@@ -32,6 +32,12 @@
       var href = a.getAttribute('href');
       if (href === page || (isPost && href === 'blogs.html')) a.classList.add('nx-active');
     });
+    document.querySelectorAll('.nx-group').forEach(function (g) {
+      var t = g.querySelector('.nx-group-toggle');
+      function set(open) { g.classList.toggle('nx-open', open); t.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      t.addEventListener('click', function () { set(!g.classList.contains('nx-open')); });
+      if (g.querySelector('a.nx-active')) { g.classList.add('nx-active-group'); set(true); }
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
