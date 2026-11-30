@@ -85,9 +85,23 @@
             top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
             z-index: 1;
-            opacity: 0.6;
+            opacity: 1; /* footage is darkened inside the video file itself */
         }
 
+        /* Sound toggle on the hero video */
+        .hero-sound { position: absolute; right: 28px; bottom: 28px; z-index: 3; display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 14px; background: rgba(5, 11, 26, 0.55); border: 1px solid rgba(212, 175, 55, 0.6); color: #d4af37;
+            font-family: 'Roboto', Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+            cursor: pointer; transition: background 0.25s, color 0.25s; }
+        .hero-sound:hover { background: #d4af37; color: #050b1a; }
+        .hero-sound .ico-on { display: none; }
+        .hero-sound[aria-pressed="true"] .ico-on { display: block; }
+        .hero-sound[aria-pressed="true"] .ico-off { display: none; }
+        @media (max-width: 600px) { .hero-sound { right: 16px; bottom: 16px; padding: 8px 11px; } .hero-sound-label { display: none; } }
+        /* Hero: when the crest appears at the end of the video, fade the headline so the crest has room */
+        .hero-content p, .hero-content h1 { transition: opacity 1.2s ease; }
+        .hero-section.hero-logo-on .hero-content p,
+        .hero-section.hero-logo-on .hero-content h1 { opacity: 0; }
         .hero-content {
             position: relative;
             z-index: 3;
@@ -280,9 +294,14 @@
 
     <main>
         <section class="hero-section">
-            <video autoplay muted loop playsinline id="hero-video">
+            <video autoplay muted playsinline preload="auto" poster="images/hero-end.jpg" id="hero-video">
                 <source src="newman new_with sound.mp4" type="video/mp4">
             </video>
+            <button class="hero-sound" id="heroSound" type="button" aria-label="Play with sound" aria-pressed="false">
+                <svg class="ico-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                <svg class="ico-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+                <span class="hero-sound-label">Sound</span>
+            </button>
             <div class="hero-content">
                 <p style="letter-spacing: 5px; margin-bottom: 10px; text-transform: uppercase; font-size: 14px;">Bespoke Excellence Since 1994</p>
                 <h1>Mastered Bespoke <br>Artistry.</h1>
@@ -467,5 +486,38 @@
     }
     </script>
 
+    <script>
+    /* Hero video: plays once and stops on the crest. Fade the headline as the crest comes in.
+       If the video can't play (autoplay blocked, error), the poster shows the crest, so do the same. */
+    (function () {
+      var v = document.getElementById('hero-video');
+      if (!v) return;
+      var hero = v.closest('.hero-section');
+      var CREST_LEAD = 4.6; // seconds before the end when the crest starts to appear
+      function logoOn() { hero.classList.add('hero-logo-on'); }
+      v.addEventListener('timeupdate', function () {
+        if (v.duration && v.currentTime >= v.duration - CREST_LEAD) logoOn();
+      });
+      v.addEventListener('ended', logoOn);
+      v.addEventListener('error', logoOn, true);
+      var snd = document.getElementById('heroSound');
+      if (snd) snd.addEventListener('click', function () {
+        var turnOn = v.muted;
+        v.muted = !turnOn;
+        snd.setAttribute('aria-pressed', turnOn ? 'true' : 'false');
+        snd.setAttribute('aria-label', turnOn ? 'Mute' : 'Play with sound');
+        if (turnOn && (v.ended || v.paused)) {           // video already stopped on the crest: replay with sound
+          hero.classList.remove('hero-logo-on');
+          v.currentTime = 0;
+          var pp = v.play(); if (pp && pp.catch) pp.catch(function () {});
+        }
+      });
+      var p = v.play && v.play();
+      if (p && p.catch) p.catch(logoOn);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        v.removeAttribute('autoplay'); v.pause(); v.load(); logoOn();
+      }
+    })();
+    </script>
 </body>
 </html>
